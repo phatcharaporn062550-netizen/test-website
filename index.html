@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navbar - Cozy Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar__inner">
+
+      <a href="#" class="navbar__brand">
+        <span class="navbar__brand-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 20h24v10a9 9 0 0 1-9 9h-6a9 9 0 0 1-9-9V20Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M33 23h3.5a4.5 4.5 0 0 1 0 9H33" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 14c-1.5-1.6-1.5-3.2 0-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M23 14c-1.5-1.6-1.5-3.2 0-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="navbar__brand-text">คาเฟ่สบาย</span>
+      </a>
+
+      <button class="navbar__toggle" id="navToggle" aria-label="เปิดเมนู" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="navbar__menu" id="navMenu">
+        <li><a href="#home" class="navbar__link is-active">หน้าแรก</a></li>
+        <li><a href="#drinks" class="navbar__link">เมนูเครื่องดื่ม</a></li>
+        <li><a href="#photo" class="navbar__link">มุมถ่ายรูป</a></li>
+        <li><a href="#about" class="navbar__link">เกี่ยวกับเรา</a></li>
+      </ul>
+
+      <a href="#contact" class="navbar__contact" aria-label="ติดต่อเรา">
+        <span class="navbar__contact-tape"></span>
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="navbar__contact-icon">
+          <path d="M4 5.5C4 4.67157 4.67157 4 5.5 4H8.15287C8.65837 4 9.11374 4.30775 9.29999 4.77785L10.475 7.74001C10.68 8.25555 10.5169 8.84534 10.0771 9.18321L8.4805 10.4147C9.4756 12.5462 11.4538 14.5244 13.5853 15.5195L14.8168 13.9229C15.1547 13.4831 15.7444 13.32 16.26 13.525L19.2221 14.7C19.6923 14.8863 20 15.3416 20 15.8471V18.5C20 19.3284 19.3284 20 18.5 20H17C9.8203 20 4 14.1797 4 7V5.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="navbar__contact-label">ติดต่อเรา</span>
+      </a>
+
+    </div>
+    <span class="navbar__scallop" aria-hidden="true"></span>
+  </nav>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const menu = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('is-open');
+      toggle.classList.toggle('is-open', isOpen);
+      toggle.setAttribute('aria-expanded', isOpen);
+    });
+  </script>
+
+</body>
+</html>
