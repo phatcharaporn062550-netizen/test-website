@@ -1,181 +1,116 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio - Cozy Cafe</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <nav class="navbar">
-      <div class="navbar__inner">
-        <a href="#" class="navbar__brand">
-          <span class="navbar__brand-icon">
-            <svg
-              viewBox="0 0 48 48"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M9 20h24v10a9 9 0 0 1-9 9h-6a9 9 0 0 1-9-9V20Z"
-                stroke="currentColor"
-                stroke-width="2.4"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M33 23h3.5a4.5 4.5 0 0 1 0 9H33"
-                stroke="currentColor"
-                stroke-width="2.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M16 14c-1.5-1.6-1.5-3.2 0-5"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              />
-              <path
-                d="M23 14c-1.5-1.6-1.5-3.2 0-5"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              />
-            </svg>
-          </span>
-          <span class="navbar__brand-text">คาเฟ่</span>
-        </a>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สมุดคำนวณเกรด</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-        <button
-          class="navbar__toggle"
-          id="navToggle"
-          aria-label="เปิดเมนู"
-          aria-expanded="false"
-        >
+  <header class="hero">
+    <div class="hero__tape hero__tape--left" aria-hidden="true"></div>
+    <div class="hero__tape hero__tape--right" aria-hidden="true"></div>
+    <p class="hero__eyebrow">✎ semester planner</p>
+    <h1 class="hero__title">
+      สมุดคำนวณเกรด
+      <svg class="hero__underline" viewBox="0 0 260 14" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M2 9 C 60 2, 140 13, 258 6" />
+      </svg>
+    </h1>
+    <p class="hero__subtitle">จดคะแนนแต่ละวิชาลงไป แล้วให้เราช่วยไฮไลต์เกรดของคุณ</p>
+  </header>
+
+  <main class="layout">
+
+    <!-- Notebook page: input form -->
+    <section class="notebook" aria-labelledby="notebook-heading">
+      <div class="notebook__spiral" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="notebook__page">
+        <h2 id="notebook-heading" class="notebook__heading">รายวิชา</h2>
+
+        <div class="notebook__cols" aria-hidden="true">
+          <span>ชื่อวิชา</span>
+          <span>ได้</span>
+          <span>เต็ม</span>
+          <span>นก.</span>
           <span></span>
-          <span></span>
-          <span></span>
+        </div>
+
+        <div id="rows" class="rows"></div>
+
+        <button id="addRow" type="button" class="btn btn--ghost">
+          <svg viewBox="0 0 20 20" class="btn__icon" aria-hidden="true"><path d="M10 3v14M3 10h14" /></svg>
+          เพิ่มวิชา
         </button>
 
-        <ul class="navbar__menu" id="navMenu">
-          <li><a href="#home" class="navbar__link is-active">หน้าแรก</a></li>
-          <li><a href="#drinks" class="navbar__link">เมนูเครื่องดื่ม</a></li>
-          <li><a href="#photo" class="navbar__link">เบเกอรี่</a></li>
-          <li><a href="#about" class="navbar__link">ครัวซองค์</a></li>
-        </ul>
-
-        <a href="#contact" class="navbar__contact" aria-label="ติดต่อเรา">
-          <span class="navbar__contact-tape"></span>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            class="navbar__contact-icon"
-          >
-            <path
-              d="M4 5.5C4 4.67157 4.67157 4 5.5 4H8.15287C8.65837 4 9.11374 4.30775 9.29999 4.77785L10.475 7.74001C10.68 8.25555 10.5169 8.84534 10.0771 9.18321L8.4805 10.4147C9.4756 12.5462 11.4538 14.5244 13.5853 15.5195L14.8168 13.9229C15.1547 13.4831 15.7444 13.32 16.26 13.525L19.2221 14.7C19.6923 14.8863 20 15.3416 20 15.8471V18.5C20 19.3284 19.3284 20 18.5 20H17C9.8203 20 4 14.1797 4 7V5.5Z"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <span class="navbar__contact-label">ติดต่อเรา</span>
-        </a>
+        <button id="calcBtn" type="button" class="btn btn--pen">
+          <svg viewBox="0 0 20 20" class="btn__icon" aria-hidden="true"><path d="M4 16l1-4 8-8 3 3-8 8-4 1z" /></svg>
+          ตรวจเกรด!
+        </button>
       </div>
-      <span class="navbar__scallop" aria-hidden="true"></span>
-    </nav>
+    </section>
 
-    <main>
-      <section class="about" id="home">
-        <div class="about__blob" aria-hidden="true"></div>
+    <!-- Result: sticky note report card -->
+    <aside class="report" aria-labelledby="report-heading">
+      <div class="report__pin" aria-hidden="true"></div>
+      <h2 id="report-heading" class="report__heading">รายงานผล</h2>
 
-        <div class="about__inner">
-          <div class="about__text">
-            <span class="about__eyebrow">แนะนำตัว</span>
-            <h1 class="about__name">สวัสดี ฉันชื่อ<br />BUMBIM</h1>
-            <p class="about__role">นักออกแบบ UI/UX &amp; นักพัฒนาเว็บไซต์</p>
-            <p class="about__bio">
-              หลงใหลในการสร้างงานดีไซน์ที่อบอุ่นเหมือนกลิ่นกาแฟยามเช้า
-              ชอบเล่าเรื่องผ่านสี ตัวอักษร และรายละเอียดเล็ก ๆ
-              ที่ทำให้หน้าเว็บรู้สึกมีชีวิตและเป็นมิตรกับผู้ใช้งาน
-              ปัจจุบันรับงานออกแบบและพัฒนาเว็บไซต์ให้ร้านคาเฟ่และแบรนด์ขนาดเล็ก
-            </p>
+      <div class="report__stat">
+        <span class="report__label">คะแนนเฉลี่ยรวม</span>
+        <span class="hl-wrap">
+          <span class="hl-mark" id="percentMark"></span>
+          <span class="report__value" id="totalPercent">–</span>
+        </span>
+      </div>
 
-            <ul class="about__tags">
-              <li>UI / UX Design</li>
-              <li>Front-end Dev</li>
-              <li>Brand Identity</li>
-              <li>Latte Art</li>
-            </ul>
+      <div class="report__stat">
+        <span class="report__label">เกรดเฉลี่ย (GPA)</span>
+        <span class="report__value report__value--sm" id="totalGpa">–</span>
+      </div>
 
-            <div class="about__actions">
-              <a href="#drinks" class="about__cta">ดูผลงานของฉัน</a>
-              <a href="#contact" class="about__cta about__cta--ghost"
-                >ติดต่อฉัน</a
-              >
-            </div>
-          </div>
-
-          <div class="about__media">
-            <span class="about__leaf about__leaf--one" aria-hidden="true">
-              <svg viewBox="0 0 40 40" fill="none">
-                <path
-                  d="M20 4c9 4 14 11 14 18-7 2-14-1-18-8C14 9 16 6 20 4Z"
-                  fill="currentColor"
-                />
-                <path
-                  d="M20 6v26"
-                  stroke="#fff"
-                  stroke-width="1.4"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </span>
-
-            <div class="about__photo-frame">
-              <span class="about__tape about__tape--left"></span>
-              <span class="about__tape about__tape--right"></span>
-              <img
-                src="./assets/โดเร2.jfif"
-                alt="รูปโปรไฟล์ของBUMBIM"
-                width="500"
-                height="600"
-              />
-            </div>
-
-            <span class="about__leaf about__leaf--two" aria-hidden="true">
-              <svg viewBox="0 0 40 40" fill="none">
-                <path
-                  d="M20 4c9 4 14 11 14 18-7 2-14-1-18-8C14 9 16 6 20 4Z"
-                  fill="currentColor"
-                />
-                <path
-                  d="M20 6v26"
-                  stroke="#fff"
-                  stroke-width="1.4"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </span>
-          </div>
+      <div class="bar">
+        <div class="bar__track">
+          <div class="bar__fill" id="barFill"></div>
         </div>
-      </section>
-    </main>
+      </div>
 
-    <script>
-      const toggle = document.getElementById("navToggle");
-      const menu = document.getElementById("navMenu");
-      toggle.addEventListener("click", () => {
-        const isOpen = menu.classList.toggle("is-open");
-        toggle.classList.toggle("is-open", isOpen);
-        toggle.setAttribute("aria-expanded", isOpen);
-      });
-    </script>
-  </body>
+      <ul class="report__items" id="reportItems">
+        <li class="report__empty">ยังไม่มีวิชาเลย ลองเพิ่มดูสิ ✎</li>
+      </ul>
+
+      <div class="badge-zone">
+        <div class="badge" id="badge">
+          <span class="badge__emoji" id="badgeEmoji">✎</span>
+          <span class="badge__letter" id="badgeLetter">?</span>
+          <span class="badge__text" id="badgeText">รอผลอยู่นะ</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <p>ผลลัพธ์เป็นการประมาณเพื่อการวางแผน โปรดอ้างอิงเกณฑ์จริงจากสถาบันของคุณ</p>
+  </footer>
+
+  <template id="rowTemplate">
+    <div class="row" data-row>
+      <input type="text" class="row__name" placeholder="เช่น เคมี 1" aria-label="ชื่อวิชา">
+      <input type="number" class="row__score" placeholder="0" min="0" step="0.5" aria-label="คะแนนที่ได้">
+      <input type="number" class="row__full" placeholder="100" min="0.01" step="0.5" aria-label="คะแนนเต็ม">
+      <input type="number" class="row__weight" placeholder="1" min="0" step="0.5" aria-label="หน่วยกิต">
+      <button type="button" class="row__del" aria-label="ลบวิชานี้">✕</button>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
 </html>
